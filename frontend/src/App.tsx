@@ -14,8 +14,9 @@ import { data } from './store'
 import { Perf } from 'r3f-perf'
 
 function App() { 
-  const [count, setCount] = useState(0)
-  const { range } = useControls({ range: { value: 100, min: 0, max: 300, step: 10 } })
+  const [count, setCount] = useState(0); 
+  const [enabledBloom, setEnabledBloom] = useState(true);
+  const { range } = useControls({ range: { value: 100, min: 0, max: 300, step: 10 } });
   return (
     <> 
       <button
@@ -25,11 +26,19 @@ function App() {
       >
         Count is {count}
       </button>
+      <button
+        type="button"
+        className="counter"
+        onClick={() => setEnabledBloom(!enabledBloom)}
+      >
+        Bloom is {enabledBloom ? "enabled" : "disabled"}
+      </button>
 
       <div className="ticks"></div>
       <section id="spacer"></section>
       <Canvas gl={{ antialias: false }} > 
          <EffectComposer>
+          {enabledBloom ?
           <Bloom
             intensity={0.4} // The bloom intensity. // 5.0
             kernelSize={KernelSize.SMALL} // blur kernel size
@@ -39,6 +48,8 @@ function App() {
             resolutionX={Resolution.AUTO_SIZE} // The horizontal resolution.
             resolutionY={Resolution.AUTO_SIZE} // The vertical resolution.
           />
+          : ""
+          }
         </EffectComposer>
 
         <Bvh firstHitOnly>
