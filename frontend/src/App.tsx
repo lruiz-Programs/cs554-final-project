@@ -17,8 +17,6 @@ import { data } from './store'
 import { Perf } from 'r3f-perf'
 
 //temp star data
-// Temporary star data for testing the search and sidebar components
-// This will be replaced with the star data returned from the backend
 const stars: Star[] = [
   {
     id: '1',

@@ -11,7 +11,7 @@ interface StarSearchProps {
 function StarSearch(props: StarSearchProps) {
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Filter the stars based on the name or Gaia ID entered by the user
+  // filter the stars based on the name or Gaia ID entered 
   const filteredStars = props.stars.filter((star) => {
     const search = searchTerm.toLowerCase().trim();
 
@@ -22,14 +22,14 @@ function StarSearch(props: StarSearchProps) {
     );
   });
 
-  // Update the search field when the user types
+  // update the search field when the user types
   const handleSearchChange = (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
     setSearchTerm(event.target.value);
   };
 
-  // Pass the selected star to the parent component
+  // pass the selected star to the parent component
   const handleSelectStar = (star: Star) => {
     props.onSelectStar(star);
     setSearchTerm('');
